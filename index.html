@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SELF Coaching. Мистецтво допомагати собі — Business Coaching School</title>
+  <meta name="description" content="Практичний онлайн-курс self-coaching: як стати для себе опорою, чути себе, працювати з емоціями та цілями без тиску і самокритики. 7 модулів у Zoom (+ записи) та матеріали в Telegram-чаті." />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --card:#ffffff;
+      --shadow:0 10px 22px rgba(17,24,39,.08);
+      --radius:16px;
+
+      /* Brand-ish green like current site */
+      --brand:#2e7d32;        /* dark green */
+      --brand2:#43a047;       /* accent green */
+      --brandSoft:#eaf6ec;    /* light green background */
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit}
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+
+    /* Top nav */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{
+      display:flex;gap:12px;align-items:center;text-decoration:none
+    }
+    .brand .mark{
+      width:38px;height:38px;border-radius:12px;
+      background:var(--brandSoft);border:1px solid rgba(46,125,50,.25);
+      display:grid;place-items:center;color:var(--brand);font-weight:900
+    }
+    .brand strong{display:block;font-size:14px;line-height:1.1}
+    .brand span{display:block;font-size:12px;color:var(--muted)}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{font-size:13px;color:#374151;text-decoration:none}
+    .nav-links a:hover{color:var(--brand)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 16px;border-radius:12px;border:1px solid rgba(46,125,50,.35);
+      background:#fff;color:var(--brand);font-weight:700;font-size:14px;text-decoration:none;
+      transition:transform .06s ease, background .15s ease, color .15s ease;
+      cursor:pointer;
+    }
+    .btn:hover{background:var(--brandSoft)}
+    .btn:active{transform:translateY(1px)}
+    .btn-solid{
+      background:linear-gradient(180deg,var(--brand2) 0%, var(--brand) 100%);
+      border:0;color:#fff;
+    }
+    .btn-solid:hover{filter:brightness(1.02)}
+    .pill{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border-radius:999px;
+      background:var(--brandSoft);
+      border:1px solid rgba(46,125,50,.22);
+      color:#1f2937;
+      font-size:12px;
+    }
+
+    /* Layout */
+    .wrap{padding:26px 0 40px}
+    .breadcrumbs{color:var(--muted);font-size:12px;margin:8px 0 18px}
+    .breadcrumbs a{text-decoration:none}
+    .breadcrumbs a:hover{color:var(--brand)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    /* Main */
+    .hero{
+      background:linear-gradient(180deg, var(--brandSoft) 0%, rgba(234,246,236,0) 100%);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      top:-90px; right:-90px;
+      width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle, rgba(67,160,71,.22), transparent 62%);
+    }
+    h1{margin:12px 0 10px;font-size:40px;line-height:1.08;letter-spacing:-.5px}
+    .lead{margin:0;color:#374151;font-size:15.5px;line-height:1.65;max-width:70ch}
+    .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .mini-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .mini-facts .pill{background:#fff}
+
+    .section{margin-top:18px}
+    .section h2{
+      margin:0 0 10px;font-size:20px;letter-spacing:-.2px
+    }
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:0 8px 18px rgba(17,24,39,.05);
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+    .li{display:flex;gap:10px;align-items:flex-start;color:#374151;font-size:14px;line-height:1.5}
+    .check{
+      width:18px;height:18px;border-radius:7px;
+      background:var(--brandSoft);
+      border:1px solid rgba(46,125,50,.25);
+      color:var(--brand);
+      display:grid;place-items:center;
+      flex:0 0 18px;margin-top:2px;font-size:12px;font-weight:900;
+    }
+
+    .modules{display:grid;gap:10px}
+    details{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 14px;
+    }
+    summary{cursor:pointer;font-weight:800;color:#111827;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    .sub{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+
+    /* Sidebar */
+    .side{position:sticky;top:84px;display:grid;gap:12px}
+    .box{
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:var(--shadow);padding:16px;
+    }
+    .box h3{margin:0 0 10px;font-size:16px}
+    .kv{display:grid;gap:10px}
+    .kv .row{
+      background:var(--brandSoft);
+      border:1px solid rgba(46,125,50,.18);
+      border-radius:14px;
+      padding:12px;
+    }
+    .kv b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    .kv span{font-size:14px;color:#111827}
+    .form{display:grid;gap:10px;margin-top:10px}
+    input,textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      outline:none;
+      font-size:14px;
+    }
+    input:focus,textarea:focus{border-color:rgba(46,125,50,.55);box-shadow:0 0 0 4px rgba(67,160,71,.12)}
+    .consent{
+      display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:12px;line-height:1.45
+    }
+    .consent input{width:auto;margin-top:3px}
+    .note{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0 0}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+
+    /* FAQ */
+    .faq details{background:#fff}
+    .faq summary{font-weight:800}
+    .faq .sub{margin-top:6px}
+
+    /* Footer */
+    footer{
+      margin-top:40px;border-top:1px solid var(--line);
+      padding:22px 0;color:var(--muted);font-size:13px
+    }
+    .footer-grid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer-grid b{color:#111827}
+
+    /* Sticky CTA (mobile) */
+    .sticky{
+      display:none;
+      position:fixed;left:0;right:0;bottom:0;z-index:60;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-top:1px solid var(--line);
+    }
+    .sticky-inner{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
+    .sticky-inner .t{display:flex;flex-direction:column;gap:2px}
+    .sticky-inner .t b{font-size:13px;color:#111827}
+    .sticky-inner .t span{font-size:12px;color:var(--muted)}
+
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      h1{font-size:32px}
+      .cards{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .side{position:static}
+      .sticky{display:block}
+      .wrap{padding-bottom:76px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <div class="mark">BCS</div>
+          <div>
+            <strong>Business Coaching School</strong>
+            <span>SELF Coaching • онлайн-програма</span>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#about">Про курс</a>
+          <a href="#forwho">Для кого</a>
+          <a href="#modules">Програма</a>
+          <a href="#format">Формат</a>
+          <a href="#author">Автор</a>
+          <a href="#price">Вартість</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="btn btn-solid" href="#register">Записатись</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="top">
+    <div class="container">
+
+      <div class="breadcrumbs">
+        <a href="#">Головна</a> &nbsp;/&nbsp; <a href="#">Події</a> &nbsp;/&nbsp; <b>SELF Coaching. Мистецтво допомагати собі</b>
+      </div>
+
+      <div class="grid">
+        <!-- MAIN -->
+        <main>
+          <section class="hero">
+            <div class="pill">Онлайн • Zoom (+ записи) • Telegram-чат</div>
+            <h1>SELF Coaching.<br/>Мистецтво допомагати собі.</h1>
+            <p class="lead">
+              Практичний курс про те, як стати для себе опорою. Як навчитися чути себе, ставити правильні запитання,
+              працювати з емоціями, переконаннями та цілями <b>без тиску</b> та <b>самокритики</b>.
+              Самокоучинг — це навичка для життя в сучасному світі.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-solid" href="#register">Зареєструватись</a>
+              <a class="btn" href="#modules">Дивитись програму</a>
+            </div>
+
+            <div class="mini-facts">
+              <span class="pill">📅 08.03.2026 — 08.03.2027</span>
+              <span class="pill">💶 50 € (екв. у гривні)</span>
+              <span class="pill">📚 7 модулів • у кожному по 3 уроки</span>
+            </div>
+          </section>
+
+          <section class="section" id="about">
+            <h2>Навіщо тобі це</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Менше хаосу</h3>
+                <p>Повертаєш ясність у думках: не “кручуся”, а розумію, що відбувається і що робити далі.</p>
+              </div>
+              <div class="card">
+                <h3>Менше самокритики</h3>
+                <p>Замість тиску — підтримка і інструменти. З’являється м’який, але дієвий внутрішній голос.</p>
+              </div>
+              <div class="card">
+                <h3>Більше опори</h3>
+                <p>Ти вчишся бути собі опорою в складні періоди і у невизначеності сучасного світу.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="forwho">
+            <h2>Цей курс для людей, які:</h2>
+            <div class="split">
+              <div class="card">
+                <h3>Впізнаєш себе?</h3>
+                <ul class="clean" style="margin-top:10px">
+                  <li class="li"><span class="check">✓</span> хочуть краще розуміти себе, свої емоції, цінності та справжні бажання</li>
+                  <li class="li"><span class="check">✓</span> втомились від хаосу та самокритики, від постійних “потрібно” та “повинна”</li>
+                  <li class="li"><span class="check">✓</span> шукають опори, стабільність та ясність в невизначеності SHIVA-світу</li>
+                  <li class="li"><span class="check">✓</span> прагнуть йти до мрій та цілей без вигорання</li>
+                  <li class="li"><span class="check">✓</span> хочуть навчитися допомагати собі в складні періоди життя</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Після програми ти отримаєш:</h3>
+                <ul class="clean" style="margin-top:10px">
+                  <li class="li"><span class="check">✓</span> інструменти самокоучингу для щоденних ситуацій</li>
+                  <li class="li"><span class="check">✓</span> навички роботи з емоціями: від реакції → до вибору</li>
+                  <li class="li"><span class="check">✓</span> спосіб трансформувати “скарги” у чіткі запити</li>
+                  <li class="li"><span class="check">✓</span> розуміння цінностей і внутрішніх опор</li>
+                  <li class="li"><span class="check">✓</span> екологічний підхід до цілей без насильства над собою</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="modules">
+            <h2>Програма: 7 модулів</h2>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6">
+              В програмі 7 теоретичних модулів у форматі Zoom (+ записи) та додатковий матеріал в телеграм-чаті програми.
+              В кожному модулі — 3 уроки з методиками та інструкціями до їх використання.
+            </p>
+
+            <div class="modules">
+              <details open>
+                <summary>Модуль 1. SELF-коучинг як навичка усвідомленого життя. Позиція жертви VS Позиція гравця.</summary>
+                <p class="sub">Ставимо базу: як перейти з “зі мною трапляється” у “я можу обирати”, без самозвинувачення.</p>
+              </details>
+              <details>
+                <summary>Модуль 2. Контакт з собою. Як навчитися чути себе, а не очікування оточуючих?</summary>
+                <p class="sub">Відновлюємо контакт із собою: бажання, потреби, межі, внутрішня чесність.</p>
+              </details>
+              <details>
+                <summary>Модуль 3. Запит як ядро самокоучингу. Переформатування життєвих “скарг” в коучингові запити.</summary>
+                <p class="sub">Вчимося формулювати запит так, щоб з’являлися рішення і кроки, а не лише емоції.</p>
+              </details>
+              <details>
+                <summary>Модуль 4. Цінності, сенси, внутрішні опори. Життя в форматі “потрібно” чи в форматі “хочу”?</summary>
+                <p class="sub">Знаходимо власні опори і цінності — те, що підтримує рух без вигорання.</p>
+              </details>
+              <details>
+                <summary>Модуль 5. Робота з емоціями та станами через інструменти self-коучингу. Шлях від реакцій до вибору.</summary>
+                <p class="sub">Практика емоційної регуляції: не “прибрати”, а зрозуміти і обрати дію.</p>
+              </details>
+              <details>
+                <summary>Модуль 6. Обмежуючі переконання та внутрішні сценарії поведінки. Як змінювати застарілі програми?</summary>
+                <p class="sub">Розпізнаємо патерни та переписуємо сценарії на ті, що підтримують бажані результати.</p>
+              </details>
+              <details>
+                <summary>Модуль 7. Цілі без насилля. Методологія екологічної реалізації цілей та потреб.</summary>
+                <p class="sub">Цілі, які не ламають: екологічний шлях реалізації потреб і бажань.</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="section" id="format">
+            <h2>Як проходить навчання</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Zoom + записи</h3>
+                <p>Можна бути live або дивитися записи у своєму темпі. Без страху “пропустив/ла”.</p>
+              </div>
+              <div class="card">
+                <h3>Матеріали і методики</h3>
+                <p>У кожному модулі — інструменти та інструкції, щоб застосовувати одразу в житті.</p>
+              </div>
+              <div class="card">
+                <h3>Telegram-чат</h3>
+                <p>Додаткові матеріали та простір підтримки. Без токсичної мотивації.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="author">
+            <h2>Автор курсу</h2>
+            <div class="split">
+              <div class="card">
+                <h3>Наталія Семитоцька</h3>
+                <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">
+                  Авторський курс бізнес-коуча. Підхід: бережно, практично, системно.
+                  (Тут поставимо реальні регалії/досвід + фото — зараз демо.)
+                </p>
+                <div class="divider"></div>
+                <ul class="clean">
+                  <li class="li"><span class="check">✓</span> Фокус на внутрішній опорі</li>
+                  <li class="li"><span class="check">✓</span> Робота з емоціями / переконаннями / цілями</li>
+                  <li class="li"><span class="check">✓</span> Екологічні зміни без насильства над собою</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Кому особливо зайде</h3>
+                <p>Якщо ти часто “дотискаєш” себе, втомився/лась від самокритики і хочеш ясності — ця програма дає інструменти, а не тиск.</p>
+                <div class="divider"></div>
+                <span class="pill">Бережна методика для невизначеності</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="price">
+            <h2>Вартість</h2>
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div>
+                  <div class="pill">Участь у програмі</div>
+                  <div style="font-size:36px;font-weight:900;letter-spacing:-.6px;margin-top:8px">50 €</div>
+                  <div style="color:var(--muted);font-size:13px">еквівалент у гривні • онлайн • Zoom + записи • Telegram-чат</div>
+                </div>
+                <a class="btn btn-solid" href="#register">Зареєструватись</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="section faq" id="faq">
+            <h2>FAQ</h2>
+            <div class="modules">
+              <details>
+                <summary>Це терапія?</summary>
+                <p class="sub">Ні. Це навчальний практичний курс self-coaching — інструменти усвідомлення та самопідтримки.</p>
+              </details>
+              <details>
+                <summary>Що якщо я пропущу Zoom?</summary>
+                <p class="sub">Передбачені записи — можна проходити у зручний час.</p>
+              </details>
+              <details>
+                <summary>Скільки часу потрібно на тиждень?</summary>
+                <p class="sub">Мінімум — перегляд уроків + короткі вправи. Точніше вкажемо після уточнення тривалості занять.</p>
+              </details>
+              <details>
+                <summary>Чи підійде, якщо я новачок/новачка?</summary>
+                <p class="sub">Так. Програма побудована послідовно і пояснює інструменти з нуля.</p>
+              </details>
+            </div>
+          </section>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="side">
+          <div class="box">
+            <h3>Деталі</h3>
+            <div class="kv">
+              <div class="row"><b>Дата</b><span>з 08.03.2026 по 08.03.2027</span></div>
+              <div class="row"><b>Тип</b><span>Онлайн</span></div>
+              <div class="row"><b>Формат</b><span>Zoom (+ записи)</span></div>
+              <div class="row"><b>Вартість</b><span>50 € (екв. у гривні)</span></div>
+            </div>
+          </div>
+
+          <div class="box" id="register">
+            <h3>Записатись на подію</h3>
+            <p class="note">Демо-форма (не відправляє дані). Для продакшну підключимо CRM/Telegram/Email.</p>
+
+            <form class="form" id="leadForm">
+              <input name="name" placeholder="Ім'я" required />
+              <input type="email" name="email" placeholder="E-mail" required />
+              <input name="phone" placeholder="Телефон" />
+              <button class="btn btn-solid" type="submit" style="width:100%">Зареєструватись</button>
+
+              <label class="consent">
+                <input type="checkbox" required />
+                <span>Да(ю) згоду на обробку персональних даних згідно Політики конфіденційності.</span>
+              </label>
+
+              <div class="note" id="formMsg" aria-live="polite"></div>
+              <div class="divider"></div>
+              <div class="note">Статус: <b>“Реєстрація закінчена або ще не починалася”</b> — можемо показувати автоматично за датами.</div>
+            </form>
+          </div>
+
+          <div class="box">
+            <h3>Контакти</h3>
+            <div style="color:#111827;font-weight:800">coachcenter.kyiv@gmail.com</div>
+            <p class="note">Додамо посилання на Telegram / Facebook / Instagram / YouTube як у футері сайту.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <div class="footer-grid">
+          <div><b>Business Coaching School</b><br/>© 2009—2026 • Політика конфіденційності</div>
+          <div>Контакти: <b>coachcenter.kyiv@gmail.com</b></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="container">
+      <div class="sticky-inner">
+        <div class="t">
+          <b>SELF Coaching • 50 €</b>
+          <span>Онлайн • Zoom + записи</span>
+        </div>
+        <a class="btn btn-solid" href="#register">Записатись</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Demo submit (no backend)
+    const form = document.getElementById('leadForm');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      msg.textContent = "✅ Дякуємо! Це демо. Дані не відправляються (див. console).";
+      console.log("Demo lead:", data);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
